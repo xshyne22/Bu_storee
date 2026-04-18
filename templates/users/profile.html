@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Профиль{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h3>Баланс: {{ user.balance }} ₽</h3>
+                <form method="post" action="{% url 'orders:deposit' %}">
+                    {% csrf_token %}
+                    <div class="input-group">
+                        <input type="number" name="amount" class="form-control" placeholder="Сумма" step="0.01" min="0.01">
+                        <button type="submit" class="btn btn-success">Пополнить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <h3>Редактировать профиль</h3>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

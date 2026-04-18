@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<div class="jumbotron bg-light p-5 rounded-lg">
+    <h1 class="display-4">Добро пожаловать в B Storee!</h1>
+    <p class="lead">Покупайте и продавайте товары с комфортом</p>
+    <hr class="my-4">
+    <p>Тысячи товаров по доступным ценам</p>
+    <a class="btn btn-primary btn-lg" href="{% url 'products:list' %}" role="button">Смотреть товары</a>
+</div>
+
+<h3 class="mt-5">Последние товары</h3>
+<div class="row">
+    {% for product in products|slice:":6" %}
+    <div class="col-md-4">
+        <div class="card product-card">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.title }}" style="height: 200px; object-fit: cover;">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ product.title }}</h5>
+                <p class="card-text text-muted">{{ product.description|truncatewords:15 }}</p>
+                <p class="card-text"><strong>{{ product.price }} ₽</strong></p>
+                <a href="{% url 'products:detail' product.pk %}" class="btn btn-primary">Подробнее</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
